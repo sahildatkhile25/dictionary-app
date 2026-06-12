@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:'Roboto', sans-serif;
+            background:#f1f3f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .login-box{
+            width:350px;
+            background:white;
+            padding:40px;
+            border-radius:12px;
+            box-shadow:0 1px 8px rgba(32,33,36,.28);
+            text-align:center;
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:500;
+            color:#202124;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            color:#5f6368;
+            margin-bottom:30px;
+            font-size:15px;
+        }
+
+        .input-box{
+            margin-bottom:20px;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            border:1px solid #dadce0;
+            border-radius:8px;
+            outline:none;
+            font-size:15px;
+            box-sizing:border-box;
+            transition:0.2s;
+        }
+
+        input:focus{
+            border:2px solid #1a73e8;
+        }
+
+        .login-btn{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background:#1a73e8;
+            color:white;
+            font-size:15px;
+            font-weight:500;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        .login-btn:hover{
+            background:#1558c0;
+        }
+
+        .back-btn{
+            margin-top:15px;
+        }
+
+        .back-btn a{
+            text-decoration:none;
+        }
+
+        .back-btn button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background:#e8eaed;
+            color:#202124;
+            font-size:14px;
+            cursor:pointer;
+        }
+
+        .back-btn button:hover{
+            background:#d2d5d9;
+        }
+
+        .error{
+            color:red;
+            margin-bottom:15px;
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">
+            Dictionary Admin
+        </div>
+
+        <div class="subtitle">
+            Sign in to continue
+        </div>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="input-box">
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Username"
+                    required
+                >
+            </div>
+
+            <div class="input-box">
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required
+                >
+            </div>
+
+            <button class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <div class="back-btn">
+            <a href="/">
+                <button type="button">
+                    Back to Home
+                </button>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<h2>Pending Words</h2>
+
+<table border="1">
+<tr>
+    <th>Word</th>
+    <th>Meaning</th>
+    <th>Actions</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>
+        <a href="/approve/{{ row[0] }}">Approve</a> |
+        <a href="/reject/{{ row[0] }}">Reject</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
